@@ -1,12 +1,12 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/WAD.Master"  AutoEventWireup="true" CodeBehind="PostArts.aspx.cs" Inherits="CC_Assignment.PostArts"%>
+﻿<%@ Page Language="C#" MasterPageFile="~/WAD.Master"  AutoEventWireup="true" CodeBehind="ManageCollections.aspx.cs" Inherits="CC_Assignment.ManageCollections"%>
 
-<asp:Content ID="PostArts" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+<asp:Content ID="ManageCollections" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
   
-     <section class="postArt" id="post">
+     <section class="manageApparel" id="manage">
 
          <!--Image Slider Start-->
-         <div class="ArtSlider">
-             <div class="ArtSlides">
+         <div class="Slider">
+             <div class="Slides">
 
                  <!--Radio Buttons-->
                  <input type="radio" name="radio-btn" id="radioNavImage1" />
@@ -17,26 +17,26 @@
 
                  <!--Slide Images Start-->
                       <!--Content-->
-                      <div class="Art">
-                          <h2 class="artTitle"><span>A</span>rtist</h2>
+                      <div class="Apparel">
+                          <h2 class="apparelTitle"><span>A</span>pparel</h2>
 
-                          <div class="ArtQuote">
-                              <p>Art is the teasure house of virtue</p>
+                          <div class="ApparelQuote">
+                              <p>Score the Latest Trends!</p>
                           </div>
                       </div>
                      <!--Content-->
 
                      <div class="slide first">
-                         <img src="img/Artist/hl1.jpg" alt="" />
+                         <img src="img/Collections/banner_1.png" alt="" />
                      </div> 
                      <div class="slide">
-                         <img src="img/Artist/hl8.jpg" alt="" />
+                         <img src="img/Collections/banner_2.png" alt="" />
                      </div> 
                       <div class="slide">
-                         <img src="img/Artist/hl9.jpg" alt="" />
+                         <img src="img/Collections/banner_3.png" alt="" />
                      </div> 
                       <div class="slide">
-                         <img src="img/Artist/hl7.jpg" alt="" />
+                         <img src="img/Collections/banner_4.jpg" alt="" />
                      </div> 
                  <!--Slide Images End-->
 
@@ -87,11 +87,11 @@
         });
     </script>
 
-    <section class="displayArtSec" id="displayArtSec">
+    <section class="displayApparelSec" id="displayApparelSec">
         
         <div class="GridCorner">
 
-             <asp:GridView ID="gvEditImageInfo" runat="server" AutoGenerateColumns="False" DataKeyNames="ArtId"  CssClass="setGrid"
+             <asp:GridView ID="gvEditImageInfo" runat="server" AutoGenerateColumns="False" DataKeyNames="Id"  CssClass="setGrid"
             ShowHeaderWhenEmpty="True" ForeColor="White" AllowPaging="true" PageSize="5" 
 
             OnRowEditing="gvEditImageInfo_RowEditing" OnRowCancelingEdit="gvEditImageInfo_RowCancelingEdit" OnRowUpdating="gvEditImageInfo_RowUpdating"
@@ -104,51 +104,45 @@
                 <PagerSettings  Mode="NextPreviousFirstLast" Visible="false"/>
 
                 <Columns>
-                  <%-- Art ID Col--%>
+                  <%-- ID Col--%>
 
                     <asp:TemplateField HeaderText="ID" HeaderStyle-Width="150px" ItemStyle-HorizontalAlign="Center">
                         <ItemTemplate>
-                            <asp:Label Text='<%# Eval("ArtId") %>' runat="server" Width="70px" style="text-align: center"/>
+                            <asp:Label Text='<%# Eval("Id") %>' runat="server" Width="70px" style="text-align: center"/>
                         </ItemTemplate>
                     </asp:TemplateField>
 
-                    <%-- Art Image Col--%>
+                    <%-- Image Col--%>
 
                     <asp:TemplateField HeaderText="Image" HeaderStyle-Width="150px" >
                         <ItemTemplate>
-                            <img src="<%# Eval("ArtImage") %>" width="150px" height="150px" class="thumbnail" data-image-zoom="<%# Eval("ArtImage") %>"/>
+                            <img src="<%# Eval("Image") %>" width="150px" height="150px" class="thumbnail" data-image-zoom="<%# Eval("Image") %>"/>
                         </ItemTemplate>
                     </asp:TemplateField>
 
-                    <%-- Art Name Col--%>
+                    <%-- Name Col--%>
 
                     <asp:TemplateField HeaderText="Name" HeaderStyle-Width="150px" ItemStyle-HorizontalAlign="Center">
                         <ItemTemplate> 
-                            <asp:Label Text='<%# Eval("ArtName") %>' runat="server" Width="150px" style="text-align: center"/>
+                            <asp:Label Text='<%# Eval("Name") %>' runat="server" Width="150px" style="text-align: center"/>
                         </ItemTemplate>
 
                         <EditItemTemplate>
-                            <asp:TextBox ID="txtArtName" Text='<%# Eval("ArtName") %>' runat="server" Width="150px" style="text-align: center"/>
-                            <asp:RequiredFieldValidator ErrorMessage="Required" ControlToValidate="txtArtName"
+                            <asp:TextBox ID="txtApparelName" Text='<%# Eval("Name") %>' runat="server" Width="150px" style="text-align: center"/>
+                            <asp:RequiredFieldValidator ErrorMessage="Required" ControlToValidate="txtApparelName"
                             runat="server" Display="Dynamic" ForeColor="Red">*</asp:RequiredFieldValidator>
                         </EditItemTemplate>
                     </asp:TemplateField>
 
-                    <%-- Art Description Col--%>
+                    <%-- Size Col--%>
 
-                    <asp:TemplateField HeaderText="Description" HeaderStyle-Width="150px" ItemStyle-HorizontalAlign="Center">
+                    <asp:TemplateField HeaderText="Size" HeaderStyle-Width="150px" ItemStyle-HorizontalAlign="Center">
                         <ItemTemplate>
-                            <asp:Label Text='<%# Eval("ArtDescription") %>' runat="server" Width="150px" style="text-align: center"/>
+                            <asp:Label Text='<%# Eval("Size") %>' runat="server" Width="150px" style="text-align: center"/>
                         </ItemTemplate>
-
-                        <EditItemTemplate>
-                            <asp:TextBox ID="txtArtDescription" Text='<%# Eval("ArtDescription") %>' runat="server" Width="150px" style="text-align: center"/>
-                            <asp:RequiredFieldValidator ErrorMessage="Required" ControlToValidate="txtArtDescription"
-                            runat="server" Display="Dynamic" ForeColor="Red">*</asp:RequiredFieldValidator>
-                        </EditItemTemplate>
                     </asp:TemplateField>
  
-                    <%-- Art Category Col--%>
+                    <%-- Category Col--%>
 
                     <asp:TemplateField HeaderText="Category" HeaderStyle-Width="150px" ItemStyle-HorizontalAlign="Center">
                         <ItemTemplate>
@@ -156,7 +150,7 @@
                         </ItemTemplate>
                     </asp:TemplateField>
 
-                    <%-- Art Price Col--%>
+                    <%-- Price Col--%>
 
                     <asp:TemplateField HeaderText="Price" HeaderStyle-Width="150px" ItemStyle-HorizontalAlign="Center">
                         <ItemTemplate>
@@ -170,12 +164,12 @@
                             <asp:TextBox ID="txtPrice" Text='<%# Eval("Price") %>' runat="server" type="number" Width="150px" style="text-align: center"/>
                             <asp:RequiredFieldValidator ErrorMessage="Required" ControlToValidate="txtPrice"
                             runat="server" Display="Dynamic" ForeColor="Red">*</asp:RequiredFieldValidator>
-                            <asp:RangeValidator ID="RangeValidatortxtPrice" runat="server" ControlToValidate="txtPrice" ErrorMessage="Please Enter Minumum Price RM 15.00"
-                            MaximumValue="99999" MinimumValue="15" Type="Double" Display="Dynamic" ForeColor="Red"></asp:RangeValidator>
+                            <asp:RangeValidator ID="RangeValidatortxtPrice" runat="server" ControlToValidate="txtPrice" ErrorMessage="Please Enter Minumum Price RM 5.00"
+                            MaximumValue="99999" MinimumValue="5" Type="Double" Display="Dynamic" ForeColor="Red"></asp:RangeValidator>
                         </EditItemTemplate>
                     </asp:TemplateField>
 
-                    <%-- Art Quantity Col--%>
+                    <%-- Quantity Col--%>
 
                     <asp:TemplateField HeaderText="Quantity" HeaderStyle-Width="150px" ItemStyle-HorizontalAlign="Center">
                         <ItemTemplate>
@@ -187,33 +181,33 @@
                             <asp:RequiredFieldValidator ErrorMessage="Required" ControlToValidate="txtQuantity"
                             runat="server" Display="Dynamic" ForeColor="Red">*</asp:RequiredFieldValidator>
                             <br />
-                            <asp:RangeValidator ID="RangeValidatortxtQuan" runat="server" ControlToValidate="txtQuantity" ErrorMessage="Please Enter Quantity 1 - 10"
-                            MaximumValue="10" MinimumValue="1" Type="Integer" Display="Dynamic" ForeColor="Red"></asp:RangeValidator>
+                            <asp:RangeValidator ID="RangeValidatortxtQuan" runat="server" ControlToValidate="txtQuantity" ErrorMessage="Please Enter Quantity 1 - 999"
+                            MaximumValue="999" MinimumValue="1" Type="Integer" Display="Dynamic" ForeColor="Red"></asp:RangeValidator>
                             
                         </EditItemTemplate>
                     </asp:TemplateField>
 
-                     <%-- Art Action Col--%>
+                     <%-- Action Col--%>
 
                     <asp:TemplateField HeaderText="Action" HeaderStyle-Width="150px" ItemStyle-HorizontalAlign="Center">
                         <ItemTemplate>
-                            <asp:ImageButton ImageUrl="~/img/Artist/edit.png" runat="server" CommandName="Edit" ToolTip="Edit" Width="20px" Height="20px" style="text-align: center"/>
-                            <asp:ImageButton ImageUrl="~/img/Artist/delete-symbol-png-7.png" runat="server" CommandName="Delete" ToolTip="Delete" Width="20px" Height="20px" />
+                            <asp:ImageButton ImageUrl="~/img/Collections/edit.png" runat="server" CommandName="Edit" ToolTip="Edit" Width="20px" Height="20px" style="text-align: center"/>
+                            <asp:ImageButton ImageUrl="~/img/Collections/delete-symbol-png-7.png" runat="server" CommandName="Delete" ToolTip="Delete" Width="20px" Height="20px" />
                         </ItemTemplate>
 
                         <EditItemTemplate>
-                            <asp:ImageButton ImageUrl="~/img/Artist/save.png" runat="server" CommandName="Update" ToolTip="Update" Width="20px" Height="20px" />
-                            <asp:ImageButton ImageUrl="~/img/Artist/cancel-icon.png" runat="server" CommandName="Cancel" ToolTip="Cancel" Width="20px" Height="20px" />
+                            <asp:ImageButton ImageUrl="~/img/Collections/save.png" runat="server" CommandName="Update" ToolTip="Update" Width="20px" Height="20px" />
+                            <asp:ImageButton ImageUrl="~/img/Collections/cancel-icon.png" runat="server" CommandName="Cancel" ToolTip="Cancel" Width="20px" Height="20px" />
                         </EditItemTemplate>
                     </asp:TemplateField>
                 </Columns>
             </asp:GridView>
 
-            <div class="btnArtCss">
-                <asp:Button ID="btnFirstArt" runat="server" Text="<<"  CssClass="btnArt" OnClick="btnFirstArt_Click" ToolTip="First Page"/>
-                <asp:Button ID="btnPreviousArt" runat="server" Text="<" CssClass="btnArt" OnClick="btnPreviousArt_Click" ToolTip="Previous Page"/>
-                <asp:Button ID="btnNextArt" runat="server" Text=">" CssClass="btnArt" OnClick="btnNextArt_Click" ToolTip="Next Page"/>
-                <asp:Button ID="btnLastArt" runat="server" Text=">>" CssClass="btnArt" OnClick="btnLastArt_Click" ToolTip="Last Page"/>
+            <div class="btnApparelCss">
+                <asp:Button ID="btnFirstApparel" runat="server" Text="<<"  CssClass="btnApparel" OnClick="btnFirstApparel_Click" ToolTip="First Page"/>
+                <asp:Button ID="btnPreviousApparel" runat="server" Text="<" CssClass="btnApparel" OnClick="btnPreviousApparel_Click" ToolTip="Previous Page"/>
+                <asp:Button ID="btnNextApparel" runat="server" Text=">" CssClass="btnApparel" OnClick="btnNextApparel_Click" ToolTip="Next Page"/>
+                <asp:Button ID="btnLastApparel" runat="server" Text=">>" CssClass="btnApparel" OnClick="btnLastApparel_Click" ToolTip="Last Page"/>
             </div>
         </div>
     </section>

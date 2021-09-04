@@ -11,7 +11,7 @@ namespace CC_Assignment
 {
 
 
-    public partial class ArtistGallery
+    public partial class ViewCollections
     {
 
         /// <summary>
@@ -60,22 +60,22 @@ namespace CC_Assignment
         protected global::System.Web.UI.WebControls.Button btnReset;
 
         /// <summary>
-        /// ddlArtSort control.
+        /// ddlApparelSort control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlArtSort;
+        protected global::System.Web.UI.WebControls.DropDownList ddlApparelSort;
 
         /// <summary>
-        /// ArtWorkDataList control.
+        /// ApparelDataList control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DataList ArtWorkDataList;
+        protected global::System.Web.UI.WebControls.DataList ApparelDataList;
 
         /// <summary>
         /// btnFirst control.
@@ -123,12 +123,12 @@ namespace CC_Assignment
         protected global::System.Web.UI.WebControls.SqlDataSource CategoryDataSource;
 
         /// <summary>
-        /// ArtDataSource control.
+        /// collectionDataSource control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.SqlDataSource ArtDataSource;
+        protected global::System.Web.UI.WebControls.SqlDataSource collectionDataSource;
     }
 }

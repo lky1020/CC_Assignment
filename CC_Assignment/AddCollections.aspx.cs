@@ -5,7 +5,7 @@ using System.Data.SqlClient;
 
 namespace CC_Assignment
 {
-    public partial class Art : System.Web.UI.Page
+    public partial class AddCollections : System.Web.UI.Page
     {
         string FormatType = string.Empty;
 
@@ -15,12 +15,12 @@ namespace CC_Assignment
 
         }
 
-        protected void btnViewArt_Click(object sender, EventArgs e)
+        protected void btnViewApparel_Click(object sender, EventArgs e)
         {
-            Response.Redirect("PostArts.aspx");
+            Response.Redirect("ManageCollections.aspx");
         }
 
-        protected void btnViewArtSubmit_Click1(object sender, EventArgs e)
+        protected void btnViewApparelSubmit_Click1(object sender, EventArgs e)
         {
             Int32 userID = 0;
 
@@ -58,13 +58,13 @@ namespace CC_Assignment
                 {
                     System.Drawing.Image image = System.Drawing.Image.FromStream(FileUpload1.FileContent);
 
-                    FileUpload1.SaveAs(Server.MapPath("~/img/Artist/") + FileUpload1.FileName);
+                    FileUpload1.SaveAs(Server.MapPath("~/img/Collections/") + FileUpload1.FileName);
 
-                    path = "img/Artist/" + FileUpload1.FileName;
+                    path = "img/Collections/" + FileUpload1.FileName;
 
-                    string sql = "insert into Artist (ArtName, ArtDescription, ArtImage, UserId, Category, Price, Quantity) values('" + txtBoxArtName.Text + "', '"
-                        + txtBoxArtDesc.Text + "', '" + path + "', '" + userID + "', '" + ddlCatArt.SelectedValue + "', '"
-                        + txtBoxArtPrice.Text + "', '" + txtBoxArtQuantity.Text + "')";
+                    string sql = "insert into Seller (Name, Size, Image, UserId, Category, Price, Quantity) values('" + txtBoxApparelName.Text + "', '"
+                        + ddlSizeApparel.SelectedValue + "', '" + path + "', '" + userID + "', '" + ddlCatApparel.SelectedValue + "', '"
+                        + txtBoxApparelPrice.Text + "', '" + txtBoxApparelQuantity.Text + "')";
 
                     SqlCommand cmd = new SqlCommand();
                     cmd.Connection = con;
@@ -79,11 +79,10 @@ namespace CC_Assignment
 
 
 
-                    Response.Write("<script>alert('Congratulation, Art Added Successfully')</script>");
-                    txtBoxArtDesc.Text = "";
-                    txtBoxArtName.Text = "";
-                    txtBoxArtPrice.Text = "";
-                    txtBoxArtQuantity.Text = "";
+                    Response.Write("<script>alert('Congratulation, Apparel Added Successfully')</script>");
+                    txtBoxApparelName.Text = "";
+                    txtBoxApparelPrice.Text = "";
+                    txtBoxApparelQuantity.Text = "";
 
                 }
                 else
@@ -98,22 +97,22 @@ namespace CC_Assignment
 
         }
 
-        protected void txtBoxArtName_TextChanged(object sender, EventArgs e)
+        protected void txtBoxApparelName_TextChanged(object sender, EventArgs e)
         {
 
         }
 
-        protected void ddlCatArt_SelectedIndexChanged(object sender, EventArgs e)
+        protected void ddlCatApparel_SelectedIndexChanged(object sender, EventArgs e)
         {
 
         }
 
-        protected void txtBoxArtDesc_TextChanged(object sender, EventArgs e)
+        protected void ddlSizeApparel_SelectedIndexChanged(object sender, EventArgs e)
         {
 
         }
 
-        protected void txtBoxArtPrice_TextChanged(object sender, EventArgs e)
+        protected void txtBoxApparelPrice_TextChanged(object sender, EventArgs e)
         {
 
         }

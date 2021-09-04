@@ -11,7 +11,7 @@ namespace CC_Assignment
 {
 
 
-    public partial class PostArts
+    public partial class ManageCollections
     {
 
         /// <summary>
@@ -24,39 +24,39 @@ namespace CC_Assignment
         protected global::System.Web.UI.WebControls.GridView gvEditImageInfo;
 
         /// <summary>
-        /// btnFirstArt control.
+        /// btnFirstApparel control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnFirstArt;
+        protected global::System.Web.UI.WebControls.Button btnFirstApparel;
 
         /// <summary>
-        /// btnPreviousArt control.
+        /// btnPreviousApparel control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnPreviousArt;
+        protected global::System.Web.UI.WebControls.Button btnPreviousApparel;
 
         /// <summary>
-        /// btnNextArt control.
+        /// btnNextApparel control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnNextArt;
+        protected global::System.Web.UI.WebControls.Button btnNextApparel;
 
         /// <summary>
-        /// btnLastArt control.
+        /// btnLastApparel control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnLastArt;
+        protected global::System.Web.UI.WebControls.Button btnLastApparel;
     }
 }

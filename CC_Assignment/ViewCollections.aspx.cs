@@ -7,7 +7,7 @@ using System.Configuration;
 
 namespace CC_Assignment
 {
-    public partial class ArtistGallery : System.Web.UI.Page
+    public partial class ViewCollections : System.Web.UI.Page
     {
         int CurrentPage;
         SqlConnection conn;
@@ -38,49 +38,43 @@ namespace CC_Assignment
         {
             connection();
 
-            // string strSelect = "Select * from Artist";
-            // SqlCommand cmdSelect = new SqlCommand(strSelect, conn);
-            // cmdSelect.CommandType = CommandType.StoredProcedure;
-            //SELECT * FROM Artist INNER JOIN Category ON Category.CategoryID = 1 AND Artist.Category = 1;
-            //"SELECT * FROM Artist ORDER BY Price ASC"
-
             //sorting feature
-            dataAdapter = new SqlDataAdapter("Select * from Artist WHERE Availability='1'", conn);
+            dataAdapter = new SqlDataAdapter("Select * from Seller WHERE Availability='1'", conn);
             if (rblCategory.SelectedIndex != -1)
             {
-                switch (ddlArtSort.SelectedIndex)
+                switch (ddlApparelSort.SelectedIndex)
                 {
                     //Display all
                     case 0:
-                        command = new SqlCommand("Select * from Artist " + "WHERE Category = @Category" + " AND Availability='1'", conn);
+                        command = new SqlCommand("Select * from Seller " + "WHERE Category = @Category" + " AND Availability='1'", conn);
                         command.Parameters.AddWithValue("@Category", rblCategory.SelectedIndex + 1);
                         dataAdapter.SelectCommand = command;
                         break;
 
                     //Sort by name asscending
                     case 1:
-                        command = new SqlCommand("Select * from Artist " + "WHERE Category = @Category AND Availability='1' ORDER BY ArtName ASC", conn);
+                        command = new SqlCommand("Select * from Seller " + "WHERE Category = @Category AND Availability='1' ORDER BY Name ASC", conn);
                         command.Parameters.AddWithValue("@Category", rblCategory.SelectedIndex + 1);
                         dataAdapter.SelectCommand = command;
                         break;
 
                     //Sort by name descending
                     case 2:
-                        command = new SqlCommand("Select * from Artist " + "WHERE Category = @Category AND Availability='1'ORDER BY ArtName DESC", conn);
+                        command = new SqlCommand("Select * from Seller " + "WHERE Category = @Category AND Availability='1'ORDER BY Name DESC", conn);
                         command.Parameters.AddWithValue("@Category", rblCategory.SelectedIndex + 1);
                         dataAdapter.SelectCommand = command;
                         break;
 
                     //Sort by price asscending
                     case 3:
-                        command = new SqlCommand("Select * from Artist " + "WHERE Category = @Category AND Availability='1' ORDER BY Price ASC", conn);
+                        command = new SqlCommand("Select * from Seller " + "WHERE Category = @Category AND Availability='1' ORDER BY Price ASC", conn);
                         command.Parameters.AddWithValue("@Category", rblCategory.SelectedIndex + 1);
                         dataAdapter.SelectCommand = command;
                         break;
 
                     //Sort by price descending
                     case 4:
-                        command = new SqlCommand("Select * from Artist " + "WHERE Category = @Category AND Availability='1' ORDER BY Price DESC", conn);
+                        command = new SqlCommand("Select * from Seller " + "WHERE Category = @Category AND Availability='1' ORDER BY Price DESC", conn);
                         command.Parameters.AddWithValue("@Category", rblCategory.SelectedIndex + 1);
                         dataAdapter.SelectCommand = command;
                         break;
@@ -91,31 +85,31 @@ namespace CC_Assignment
             }
             else
             {
-                switch (ddlArtSort.SelectedIndex)
+                switch (ddlApparelSort.SelectedIndex)
                 {
                     //Display all
                     case 0:
-                        dataAdapter = new SqlDataAdapter("Select * from Artist WHERE Availability='1'", conn);
+                        dataAdapter = new SqlDataAdapter("Select * from Seller WHERE Availability='1'", conn);
                         break;
 
                     //Sort by name asscending
                     case 1:
-                        dataAdapter = new SqlDataAdapter("Select * from Artist WHERE Availability='1' ORDER BY ArtName ASC", conn);
+                        dataAdapter = new SqlDataAdapter("Select * from Seller WHERE Availability='1' ORDER BY Name ASC", conn);
                         break;
 
                     //Sort by name descending
                     case 2:
-                        dataAdapter = new SqlDataAdapter("Select * from Artist WHERE Availability='1' ORDER BY ArtName DESC", conn);
+                        dataAdapter = new SqlDataAdapter("Select * from Seller WHERE Availability='1' ORDER BY Name DESC", conn);
                         break;
 
                     //Sort by price asscending
                     case 3:
-                        dataAdapter = new SqlDataAdapter("Select * from Artist WHERE Availability='1' ORDER BY Price ASC", conn);
+                        dataAdapter = new SqlDataAdapter("Select * from Seller WHERE Availability='1' ORDER BY Price ASC", conn);
                         break;
 
                     //Sort by price descending
                     case 4:
-                        dataAdapter = new SqlDataAdapter("Select * from Artist WHERE Availability='1' ORDER BY Price DESC", conn);
+                        dataAdapter = new SqlDataAdapter("Select * from Seller WHERE Availability='1' ORDER BY Price DESC", conn);
                         break;
                 }
             }
@@ -145,8 +139,8 @@ namespace CC_Assignment
             btnLast.Enabled = !PD.IsLastPage;
             ViewState["TotalCount"] = PD.PageCount;
 
-            ArtWorkDataList.DataSource = PD;
-            ArtWorkDataList.DataBind();
+            ApparelDataList.DataSource = PD;
+            ApparelDataList.DataBind();
             ViewState["PagedDataSurce"] = dt;
         }
 
@@ -185,7 +179,7 @@ namespace CC_Assignment
             DataListPaging((DataTable)ViewState["PagedDataSurce"]);
         }
 
-        protected void ddlArtSort_SelectedIndexChanged(object sender, EventArgs e)
+        protected void ddlApparelSort_SelectedIndexChanged(object sender, EventArgs e)
         {
             bindList();
         }

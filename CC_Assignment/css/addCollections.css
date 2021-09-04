@@ -1,14 +1,4 @@
-﻿.bg-Art img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 150%;
-    object-fit: cover;
-    z-index: -3;
-}
-
-.postArtTbl {
+﻿.addCollectionsTbl {
     position: relative;
     margin-top: 150px;
     width: 100%;
@@ -19,7 +9,7 @@
     background-size: cover;
 }
 
-.addpostform {
+.addCollectionsform {
     margin-top: -85px;
     width: 1000px;
     height: 850px;
@@ -27,31 +17,24 @@
     box-shadow: 0 5px 25px rgba(255,255,255,0.8);
 }
 
-.postttl {
+.addCollectionsttl {
     margin: 2px 0px 2px 20px;
     font-size: 35px;
     color: white;
 }
 
-.postSubTtl {
+.addCollectionsSubTtl {
     margin-left: 20px;
     font-size: 15px;
     color: white;
 }
 
-.ArtSepline {
+.addCollectionsSepline {
     margin-top: 30px;
     margin-bottom: 10px;
 }
 
-.ViewArt {
-    position: absolute;
-    top: 5%;
-    left: 75%;
-    transform: translate(-50%,-50%);
-}
-
-.btnViewArt {
+.btnViewApparel {
     background-color: transparent;
     position: relative;
     text-align: center;
@@ -67,31 +50,31 @@
     transition: 1.5s;
 }
 
-.btnViewArt:hover {
+.btnViewApparel:hover {
     box-shadow: 0 3px 5px 0 #ff0157 inset, 0 3px 5px 0 #ff0157;
     text-shadow: 0 0 1px #FFFFFF, 0 0 1px #FFFFFF;
 }
 
-.formAddArt {
+.formAddCollections {
     position: absolute;
     font-size: 14px;
     top: 15%;
     left: 20%;
 }
 
-.formAddArt p {
+.formAddCollections p {
     font-size: 20px;
     margin-bottom: 5px;
 }
 
-.txtBoxArtName {
+.txtBoxApparelName {
     height: 35px;
     width: 200px;
     border-radius: 5px;
     margin-bottom: 20px;
 }
 
-.txtBoxArtPrice {
+.txtBoxApparelPrice {
     height: 35px;
     width: 200px;
     border-radius: 5px;
@@ -99,21 +82,14 @@
 }
 
 
-.ddlCatArt {
+.ddlCatApparel {
     height: 35px;
     width: 200px;
     border-radius: 5px;
     margin-bottom: 20px;
 }
 
-.txtBoxArtDesc {
-    height: 70px;
-    width: 200px;
-    border-radius: 5px;
-    margin-bottom: 20px;
-}
-
-.artImgBox img {
+.apparelImgBox img {
     position: absolute;
     top: 0;
     left: 110%;
@@ -123,7 +99,7 @@
     transition: 0.75s;
 }
 
-.btnViewArtSubmit {
+.btnViewApparelSubmit {
     top: 105%;
     background-color: transparent;
     position: absolute;
@@ -140,7 +116,7 @@
     transition: 1.5s;
 }
 
-.btnViewArtSubmit:hover {
+.btnViewApparelSubmit:hover {
     box-shadow: 0 3px 5px 0 #ff0157 inset, 0 3px 5px 0 #ff0157;
     text-shadow: 0 0 1px #FFFFFF, 0 0 1px #FFFFFF;
 }

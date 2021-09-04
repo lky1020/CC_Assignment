@@ -1,18 +1,18 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/WAD.Master" AutoEventWireup="true" CodeBehind="ArtistGallery.aspx.cs" Inherits="CC_Assignment.ArtistGallery" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/WAD.Master" AutoEventWireup="true" CodeBehind="ViewCollections.aspx.cs" Inherits="CC_Assignment.ViewCollections" %>
 
-<asp:Content ID="ArtistGallery" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+<asp:Content ID="ViewCollections" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
         <!-- Header Banner -->
-        <div id="artwork-gallery-header" class="container">
-            <img src="img/Artist/bedroom.gif" alt="" class="artwork-gallery-header-bg" />
+        <div id="collections-header" class="container">
+            <img style="filter: brightness(50%);" src="img/Collections/collectionBanner.jpg" alt="" class="collections-header-bg" />
 
-            <div id="artwork-gallery-header-text" class="artwork-gallery-header-text">
-                Artist Gallery
+            <div id="collections-header-text" class="collections-header-text">
+                 <h3 class="collectionTitle"><span>A</span>pparel<span> C</span>ollections</h3>
             </div>
         </div>
 
-    <section id="artistGallerySection" style="padding-right: 0px; width: 85%;">
+    <section id="collectionSection" style="padding-right: 0px; width: 85%;">
         <!-- Filter -->
-        <div class="artwork-gallery-filter">
+        <div class="collection-filter">
             <p class="text-f1">Filters</p>
             <hr class="filter-line" />
 
@@ -47,13 +47,12 @@
         </div>
 
         <!-- Gallery -->
-        <div class="artwork-gallery">
+        <div class="collections-gallery">
             <!-- Sorting & Search -->
-            <div class="art-search-sort">
-             <!--   <div class="art-search">Search</div> -->
+            <div class="apparel-search-sort">
 
-                <div class="art-sort">
-                    <asp:DropDownList ID="ddlArtSort" runat="server" CssClass="ddlArtSort" AutoPostBack="True" OnSelectedIndexChanged="ddlArtSort_SelectedIndexChanged">
+                <div class="apparel-sort">
+                    <asp:DropDownList ID="ddlApparelSort" runat="server" CssClass="ddlApparelSort" AutoPostBack="True" OnSelectedIndexChanged="ddlApparelSort_SelectedIndexChanged">
                         <asp:ListItem>Sort by</asp:ListItem>
                         <asp:ListItem>Name A - Z</asp:ListItem>
                         <asp:ListItem>Name Z - A</asp:ListItem>
@@ -65,22 +64,22 @@
 
             <div class="dlImg">
                 <!-- Data list -->
-                <asp:DataList ID="ArtWorkDataList" runat="server" DataKeyField="ArtId" RepeatColumns="3" RepeatDirection="Horizontal" CellSpacing="35" HorizontalAlign="Center" CellPadding="3">
+                <asp:DataList ID="ApparelDataList" runat="server" DataKeyField="Id" RepeatColumns="3" RepeatDirection="Horizontal" CellSpacing="35" HorizontalAlign="Center" CellPadding="3">
                     <ItemTemplate>
-                        <table class="padding-b15" id="artwork-table">
+                        <table class="padding-b15" id="collection-table">
                             <tr>
                                 <td>
-                                    <asp:Image ID="ArtImage" runat="server" CssClass="artwork-gallery-image" ImageUrl='<%# Eval("ArtImage") %>' />
+                                    <asp:Image ID="ApparelImage" runat="server" CssClass="collections-gallery-image" ImageUrl='<%# Eval("Image") %>' />
                                 </td>
                             </tr>
                             <tr class="text-a1 padding-b15">
                                 <td>
-                                    <asp:Label ID="ArtNameLabel" runat="server" Text='<%# Eval("ArtName") %>' />
+                                    <asp:Label ID="ApparelNameLabel" runat="server" Text='<%# Eval("Name") %>' />
                                 </td>
                             </tr>
                             <tr class="text-a2">
                                 <td>
-                                    <asp:Label ID="ArtDescriptionLabel" runat="server" Text='<%# Eval("ArtDescription") %>' />
+                                    <asp:Label ID="AppareltSizeLabel" runat="server" Text='<%# Eval("Size") %>' />
                                 </td>
                             </tr>
                             <tr class="text-a3">
@@ -117,9 +116,9 @@
    
         <!-- Data Source -->
         <asp:SqlDataSource ID="CategoryDataSource" runat="server" ConnectionString="<%$ ConnectionStrings:SyasyaDb %>" SelectCommand="SELECT * FROM [Category]"></asp:SqlDataSource>
-        <asp:SqlDataSource ID="ArtDataSource" runat="server" ConnectionString="<%$ ConnectionStrings:SyasyaDb %>" SelectCommand="SELECT * FROM Artist INNER JOIN Category ON Category.CategoryID = @Category">
+        <asp:SqlDataSource ID="collectionDataSource" runat="server" ConnectionString="<%$ ConnectionStrings:SyasyaDb %>" SelectCommand="SELECT * FROM Seller INNER JOIN Category ON Category.CategoryID = @Category">
             <SelectParameters>
-                <asp:ControlParameter ControlID="ArtWorkDataList" Name="Category" PropertyName="SelectedValue" />
+                <asp:ControlParameter ControlID="ApparelDataList" Name="Category" PropertyName="SelectedValue" />
             </SelectParameters>
         </asp:SqlDataSource>
     </section>
@@ -127,24 +126,24 @@
     <script type="text/javascript">
         
         const toggle = document.querySelector('.toggle');
-        const artistGalleryFilter = document.querySelector('.artwork-gallery-filter');
-        const artistGallery = document.querySelector('.artwork-gallery');
+        const collectionsFilter = document.querySelector('.collection-filter');
+        const collectionsGallery = document.querySelector('.collections-gallery');
             
         window.setInterval(function () {
 
             if (toggle.classList.contains('active')) {
 
-                document.getElementById('artistGallerySection').style.width = "auto";
-                artistGalleryFilter.setAttribute("style", "display: none;");
-                artistGallery.setAttribute("style", "margin-left: 0%;");
-                document.getElementById('artistGallerySection').style.paddingRight = "100px";
+                document.getElementById('collectionSection').style.width = "auto";
+                collectionsFilter.setAttribute("style", "display: none;");
+                collectionsGallery.setAttribute("style", "margin-left: 0%;");
+                document.getElementById('collectionSection').style.paddingRight = "100px";
 
             } else {
 
-                document.getElementById('artistGallerySection').style.width = "85%";
-                artistGalleryFilter.setAttribute("style", "display: block;");
-                artistGallery.setAttribute("style", "margin-left: 14%;");
-                document.getElementById('artistGallerySection').style.paddingRight = "0px";
+                document.getElementById('collectionSection').style.width = "85%";
+                collectionsFilter.setAttribute("style", "display: block;");
+                collectionsGallery.setAttribute("style", "margin-left: 14%;");
+                document.getElementById('collectionSection').style.paddingRight = "0px";
                 
             }
         }, 500);

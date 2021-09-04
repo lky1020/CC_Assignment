@@ -11,7 +11,7 @@ namespace CC_Assignment
 {
 
 
-    public partial class Art
+    public partial class AddCollections
     {
 
         /// <summary>
@@ -24,40 +24,40 @@ namespace CC_Assignment
         protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSource1;
 
         /// <summary>
-        /// txtBoxArtName control.
+        /// txtBoxApparelName control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtBoxArtName;
+        protected global::System.Web.UI.WebControls.TextBox txtBoxApparelName;
 
         /// <summary>
-        /// ddlCatArt control.
+        /// ddlCatApparel control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlCatArt;
+        protected global::System.Web.UI.WebControls.DropDownList ddlCatApparel;
 
         /// <summary>
-        /// txtBoxArtDesc control.
+        /// ddlSizeApparel control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtBoxArtDesc;
+        protected global::System.Web.UI.WebControls.DropDownList ddlSizeApparel;
 
         /// <summary>
-        /// txtBoxArtPrice control.
+        /// txtBoxApparelPrice control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtBoxArtPrice;
+        protected global::System.Web.UI.WebControls.TextBox txtBoxApparelPrice;
 
         /// <summary>
         /// RangeValidatorPrice control.
@@ -69,13 +69,13 @@ namespace CC_Assignment
         protected global::System.Web.UI.WebControls.RangeValidator RangeValidatorPrice;
 
         /// <summary>
-        /// txtBoxArtQuantity control.
+        /// txtBoxApparelQuantity control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtBoxArtQuantity;
+        protected global::System.Web.UI.WebControls.TextBox txtBoxApparelQuantity;
 
         /// <summary>
         /// RangeValidatorQuan control.
@@ -105,12 +105,12 @@ namespace CC_Assignment
         protected global::System.Web.UI.WebControls.RegularExpressionValidator RegularExpressionValidator1;
 
         /// <summary>
-        /// btnViewArtSubmit control.
+        /// btnViewApparelSubmit control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnViewArtSubmit;
+        protected global::System.Web.UI.WebControls.Button btnViewApparelSubmit;
     }
 }
