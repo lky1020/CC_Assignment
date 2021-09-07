@@ -1,5 +1,5 @@
-﻿/* Art Work Details */
-.art-details-bg {
+﻿/* Apparel Details */
+.apparel-details-bg {
     position: absolute;
     top: 0;
     left: 0;
@@ -37,9 +37,14 @@
     padding: 2em;
 }
 
-/* Name, price */
-.details-artname {
-    font-size: 45px;
+/* Name, price, size */
+.details-apparelname {
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+.details-apparelsize {
+    font-size: 20px;
     letter-spacing: 2px;
 }
 
@@ -51,7 +56,7 @@
 }
 
 .details-price {
-    font-size: 35px;
+    font-size: 28px;
     letter-spacing: 2px;
 }
 
@@ -60,7 +65,7 @@
     margin-top: 10%;
 }
 
-/* Art Description */
+/* Apparel Description */
 .details-box {
     width: 100%;
     padding-top: 25px;
@@ -96,7 +101,7 @@
     margin-left: 15px;
 }
 
-.details-artabout {
+.details-apparelabout {
     letter-spacing: 1px;
     line-height: 35px;
 }
@@ -106,29 +111,6 @@
     padding-left: 5%;
     padding-right: 5%;
     margin-top: 3%;
-}
-
-/* Artist */
-
-/* Artist Image */
-.details-artist-img {
-    border-radius: 50%;
-    width: 200px;
-    height: 200px;
-    object-fit: cover;
-}
-
-/* Artist Name */
-.details-artist-name {
-    font-size: 30px;
-    letter-spacing: 2px;
-    color: #F2AA4CFF;
-}
-
-/* Bio */
-.details-bio {
-    line-height: 5px;
-    letter-spacing: 1px;
 }
 
 /* Cancel Button */

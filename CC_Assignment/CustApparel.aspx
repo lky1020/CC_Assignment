@@ -1,17 +1,17 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/WAD.Master" AutoEventWireup="true" CodeBehind="ArtWorks.aspx.cs" Inherits="CC_Assignment.ArtWorks.ArtWorks" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/WAD.Master" AutoEventWireup="true" CodeBehind="CustApparel.aspx.cs" Inherits="CC_Assignment.CustApparel.CustApparel" %>
 
-<asp:Content ID="ArtWorks" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+<asp:Content ID="CustApparel" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Header Banner -->
     <div class="container">
-        <img src="img/artwork/header_bg.jpg" alt="" class="artwork-gallery-header-bg" />
+        <img src="img/apparel/header_bg1.jpeg" alt="" class="apparel-gallery-header-bg" />
 
-        <div id="artwork-gallery-header-text" class="artwork-gallery-header-text">
-            Art Gallery
-        </div>
+        <div id="apparel-gallery-header-text" class="apparel-gallery-header-text">
+                 <h3 class="collectionTitle"><span>A</span>pparel<span> C</span>ollections</h3>
+         </div>
     </div>
 
     <!-- Filter -->
-    <div class="artwork-gallery-filter">
+    <div class="apparel-gallery-filter">
 
         <p class="text-f1">Filters</p>
         <hr class="filter-line" />
@@ -20,24 +20,6 @@
         <p class="text-f2">Category</p>
         <asp:RadioButtonList ID="rblCategory" runat="server" CssClass="cbl white-text" CellSpacing="10" DataSourceID="CategoryDataSource" DataTextField="CategoryName" DataValueField="CategoryName" OnSelectedIndexChanged="rblCategory_SelectedIndexChanged"></asp:RadioButtonList>
         <hr class="filter-line" />
-
-        <!-- Price Range-->
-        <!--   <p class="text-f2">Price Range</p>
-            <table class="price-table">
-                <tr class="margin-b10">
-                    <td class="left">Min Price : RM</td>
-                    <td>
-                        <asp:TextBox ID="txtMinPrice" runat="server" CssClass="txtPrice"></asp:TextBox></td>
-                </tr>
-
-                <tr>
-                    <td class="left">Max Price: RM</td>
-                    <td>
-                        <asp:TextBox ID="txtMaxPrice" runat="server" CssClass="txtPrice"></asp:TextBox></td>
-                </tr>
-            </table> 
-
-            <hr class="filter-line" /> -->
 
         <!-- Search button & Reset button -->
         <div class="flex-parent jc-between">
@@ -48,13 +30,11 @@
     </div>
 
     <!-- Gallery -->
-    <div class="artwork-gallery">
+    <div class="apparel-gallery">
         <!-- Sorting & Search -->
-        <div class="art-search-sort">
-            <!--   <div class="art-search">Search</div> -->
-
-            <div class="art-sort">
-                <asp:DropDownList ID="ddlArtSort" runat="server" CssClass="ddlArtSort" AutoPostBack="True" OnSelectedIndexChanged="ddlArtSort_SelectedIndexChanged">
+        <div class="apparel-search-sort">
+            <div class="apparel-sort">
+                <asp:DropDownList ID="ddlApparelSort" runat="server" CssClass="ddlApparelSort" AutoPostBack="True" OnSelectedIndexChanged="ddlApparelSort_SelectedIndexChanged">
                     <asp:ListItem>Sort by</asp:ListItem>
                     <asp:ListItem>Name A - Z</asp:ListItem>
                     <asp:ListItem>Name Z - A</asp:ListItem>
@@ -67,37 +47,38 @@
 
         <div class="dlImg">
             <!-- Data list -->
-            <asp:DataList ID="ArtWorkDataList" runat="server" DataKeyField="ArtId" RepeatColumns="3" RepeatDirection="Horizontal" CellSpacing="35" HorizontalAlign="Center" CellPadding="3" OnItemCommand="ArtWorkDataList_ItemCommand">
+            <asp:DataList ID="ApparelDataList" runat="server" DataKeyField="Id" RepeatColumns="3" RepeatDirection="Horizontal" CellSpacing="35" HorizontalAlign="Center" CellPadding="3" OnItemCommand="ApparelDataList_ItemCommand">
                 <ItemTemplate>
-                    <table id="artwork-table" style="padding-bottom: 15px;">
+                    <table id="apparel-table" style="padding-bottom: 15px;">
                         <tr>
                             <td>
-                                <a href="ArtWorkDetails.aspx?ArtId=<%#:Eval("ArtId")%>">
-                                    <asp:Image ID="ArtImage" runat="server" CssClass="artwork-gallery-image" ImageUrl='<%# Eval("ArtImage") %>' />
+                                <a href="ApparelDetails.aspx?Id=<%#:Eval("Id")%>">
+                                    <asp:Image ID="ApparelImage" runat="server" CssClass="apparel-gallery-image" ImageUrl='<%# Eval("Image") %>' />
                                 </a>
                             </td>
                         </tr>
                         <tr class="text-a1 padding-b15">
                             <td>
-                                <a href="ArtWorkDetails.aspx?ArtId=<%#:Eval("ArtId")%>" class="art-title">
-                                    <asp:Label ID="ArtNameLabel" runat="server" Text='<%# Eval("ArtName") %>' />
+                                <a href="ApparelDetails.aspx?Id=<%#:Eval("Id")%>" class="apparel-title">
+                                    <asp:Label ID="ApparelNameLabel" runat="server" Text='<%# Eval("Name") %>' />
                                 </a>
                             </td>
                         </tr>
 
-                        <tr class="text-a2">
-                            <td>
-                                <asp:Label ID="ArtDescriptionLabel" runat="server" CssClass="white-text" Text='<%# Eval("ArtDescription") %>' />
+                        <tr class="text-a3">
+                            <td class="white-text">
+                                <asp:Label ID="ApparelSizeLabel" CssClass="white-text" runat="server" Text='<%# Eval("Size") %>'/> size
                             </td>
                         </tr>
+
                         <tr class="text-a3">
                             <td class="white-text">RM
                                 <asp:Label ID="PriceLabel" CssClass="white-text" runat="server" Text='<%# String.Format("{0:0.00}", Eval("Price"))  %>'/>
                             </td>
                         </tr>
                     </table>
-                    <asp:Button ID="addToCartBtn" runat="server" Text="Add To Cart" CssClass="art-to-cart-btn add-btn-medium" CommandArgument='<%# Eval("ArtId")%>' CommandName="addtocart" OnClick="addToCartBtn_Click" AutoPostback = false/>
-                    <asp:ImageButton ID="loveBtn" runat="server" AlternateText="Add to WishList" OnClick="loveBtn_Click" ImageUrl="img/wishlist/heart-icon-inactive.png" ImageAlign="right" CssClass="love-btn" CommandArgument='<%# Eval("ArtId")%>' CommandName="addtowishlist" />
+                    <asp:Button ID="addToCartBtn" runat="server" Text="Add To Cart" CssClass="add-to-cart-btn add-btn-medium" CommandArgument='<%# Eval("Id")%>' CommandName="addtocart" OnClick="addToCartBtn_Click" AutoPostback = false/>
+                    <asp:ImageButton ID="loveBtn" runat="server" AlternateText="Add to WishList" OnClick="loveBtn_Click" ImageUrl="img/wishlist/heart-icon-inactive.png" ImageAlign="right" CssClass="love-btn" CommandArgument='<%# Eval("Id")%>' CommandName="addtowishlist" />
                     <br /><br />
                 </ItemTemplate>
             </asp:DataList>
@@ -127,16 +108,16 @@
 
     <!-- Data Source -->
     <asp:SqlDataSource ID="CategoryDataSource" runat="server" ConnectionString="<%$ ConnectionStrings:SyasyaDb %>" SelectCommand="SELECT * FROM [Category]"></asp:SqlDataSource>
-    <asp:SqlDataSource ID="ArtDataSource" runat="server" ConnectionString="<%$ ConnectionStrings:SyasyaDb %>" SelectCommand="SELECT * FROM Artist INNER JOIN Category ON Category.CategoryID = @Category">
+    <asp:SqlDataSource ID="ApparelDataSource" runat="server" ConnectionString="<%$ ConnectionStrings:SyasyaDb %>" SelectCommand="SELECT * FROM [Seller] INNER JOIN Category ON Category.CategoryID = @Category">
         <SelectParameters>
-            <asp:ControlParameter ControlID="ArtWorkDataList" Name="Category" PropertyName="SelectedValue" />
+            <asp:ControlParameter ControlID="ApparelDataList" Name="Category" PropertyName="SelectedValue" />
         </SelectParameters>
     </asp:SqlDataSource>
 
     <script type="text/javascript">
         const customerToggle = document.querySelector('.toggle');
-        const customerGalleryFilter = document.querySelector('.artwork-gallery-filter');
-        const customerGallery = document.querySelector('.artwork-gallery');
+        const customerGalleryFilter = document.querySelector('.product-gallery-filter');
+        const customerGallery = document.querySelector('.product-gallery');
             
         window.setInterval(function () {
 

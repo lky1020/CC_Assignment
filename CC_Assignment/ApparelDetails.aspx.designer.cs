@@ -7,128 +7,110 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace CC_Assignment.ArtWorks
+namespace CC_Assignment.CustApparel
 {
 
 
-    public partial class ArtWorks
+    public partial class ApparelDetails
     {
 
         /// <summary>
-        /// rblCategory control.
+        /// dApparelDetailsImage control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.RadioButtonList rblCategory;
+        protected global::System.Web.UI.WebControls.Image dApparelDetailsImage;
 
         /// <summary>
-        /// txtMinPrice control.
+        /// dApparelName control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtMinPrice;
+        protected global::System.Web.UI.WebControls.Label dApparelName;
 
         /// <summary>
-        /// txtMaxPrice control.
+        /// dApparelSize control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtMaxPrice;
+        protected global::System.Web.UI.WebControls.Label dApparelSize;
 
         /// <summary>
-        /// btnFilter control.
+        /// dApparelPrice control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnFilter;
+        protected global::System.Web.UI.WebControls.Label dApparelPrice;
 
         /// <summary>
-        /// btnReset control.
+        /// dApparelStock control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnReset;
+        protected global::System.Web.UI.WebControls.Label dApparelStock;
 
         /// <summary>
-        /// ddlArtSort control.
+        /// dPlusControl control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlArtSort;
+        protected global::System.Web.UI.WebControls.ImageButton dPlusControl;
 
         /// <summary>
-        /// ArtWorkDataList control.
+        /// detailsQtyControl control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DataList ArtWorkDataList;
+        protected global::System.Web.UI.WebControls.TextBox detailsQtyControl;
 
         /// <summary>
-        /// btnFirst control.
+        /// dMinusControl control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnFirst;
+        protected global::System.Web.UI.WebControls.ImageButton dMinusControl;
 
         /// <summary>
-        /// btnPrevious control.
+        /// addToCartBtn control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnPrevious;
+        protected global::System.Web.UI.WebControls.Button addToCartBtn;
 
         /// <summary>
-        /// btnNext control.
+        /// detailsLoveBtn control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnNext;
+        protected global::System.Web.UI.WebControls.ImageButton detailsLoveBtn;
 
         /// <summary>
-        /// btnLast control.
+        /// detailsCancelBtn control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnLast;
-
-        /// <summary>
-        /// CategoryDataSource control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.SqlDataSource CategoryDataSource;
-
-        /// <summary>
-        /// ArtDataSource control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.SqlDataSource ArtDataSource;
+        protected global::System.Web.UI.WebControls.ImageButton detailsCancelBtn;
     }
 }

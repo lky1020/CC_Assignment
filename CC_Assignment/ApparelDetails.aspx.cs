@@ -6,9 +6,9 @@ using System.Data.SqlClient;
 using System.Configuration;
 using System.Drawing;
 
-namespace CC_Assignment.ArtWorks
+namespace CC_Assignment.CustApparel
 {
-    public partial class ArtWorkDetails : System.Web.UI.Page
+    public partial class ApparelDetails : System.Web.UI.Page
     {
 
         string constr = ConfigurationManager.ConnectionStrings["SyasyaDb"].ConnectionString;
@@ -19,12 +19,12 @@ namespace CC_Assignment.ArtWorks
             if (!this.IsPostBack)
             {
                 ImageButton loveBtn = FindControl("detailsLoveBtn") as ImageButton;
-                this.GetArtDetails();
+                this.GetApparelDetails();
             }
         }
 
 
-        private void GetArtDetails()
+        private void GetApparelDetails()
         {
             try
             {
@@ -33,55 +33,40 @@ namespace CC_Assignment.ArtWorks
                 con.Open();
 
                 // retrieve data
-                SqlCommand cmd = new SqlCommand("SELECT a.ArtName, a.Availability, a.ArtImage, a.Price, a.ArtDescription, a.Quantity, u.Name, u.Bio, u.ProfileImg from[Artist] a INNER JOIN[User] u on a.UserId = u.UserId Where a.ArtId = @ArtId", con);
-                cmd.Parameters.AddWithValue("@ArtId", Request.QueryString["ArtId"]);
+                SqlCommand cmd = new SqlCommand("SELECT Name, Availability, Image, Price, Size, Quantity from[Seller] Where Id = @ApparelId", con);
+                cmd.Parameters.AddWithValue("@ApparelId", Request.QueryString["Id"]);
 
-                SqlDataReader dtrArt = cmd.ExecuteReader();
+                SqlDataReader dtrApparel = cmd.ExecuteReader();
 
-                if (dtrArt.HasRows)
+                if (dtrApparel.HasRows)
                 {
-                    while (dtrArt.Read())
+                    while (dtrApparel.Read())
                     {
 
-                        dArtDetailsImage.ImageUrl = dtrArt["ArtImage"].ToString();
+                        dApparelDetailsImage.ImageUrl = dtrApparel["Image"].ToString();
 
-                        dArtName.Text = dtrArt["ArtName"].ToString().ToUpper();
+                        dApparelName.Text = dtrApparel["Name"].ToString().ToUpper();
 
-                        dArtPrice.Text = "RM " + String.Format("{0:0.00}", dtrArt["Price"]);
+                        dApparelSize.Text = "Size: "+ dtrApparel["Size"].ToString().ToUpper();
 
-                        dAboutArt.Text = dtrArt["ArtDescription"].ToString();
+                        dApparelPrice.Text = "RM " + String.Format("{0:0.00}", dtrApparel["Price"]);
 
-                        if(Convert.ToInt32(dtrArt["Availability"]) == 0){
-                            dArtStock.Text = "-";
+
+                        if(Convert.ToInt32(dtrApparel["Availability"]) == 0){
+                            dApparelStock.Text = "-";
                         }
                         else
                         {
-                            dArtStock.Text = dtrArt["Quantity"].ToString();
+                            dApparelStock.Text = dtrApparel["Quantity"].ToString();
                         }
-                        
-
-                        string profileImage = dtrArt["ProfileImg"].ToString();
-                        if (!String.IsNullOrEmpty(profileImage))
-                            dArtistImage.ImageUrl = profileImage;
-                        else
-                            dArtistImage.ImageUrl = "/img/userPic/user_default.png";
-
-                        dArtistName.Text = dtrArt["Name"].ToString();
-
-                        string bio = dtrArt["Bio"].ToString();
-                        if (!String.IsNullOrEmpty(bio))
-                            dBio.Text = bio;
-                        else
-                            dBio.Text = "The artist didn't leave any bio...";
-
-
+                      
                     }
 
                     con.Close();
                     con.Open();
 
                     //Check wishlist
-                    string query = "SELECT WishlistId FROM [dbo].[Wishlist] WHERE UserId = '" + Session["userId"] + "' AND ApparelID ='" + Request.QueryString["ArtId"] + "'";
+                    string query = "SELECT WishlistId FROM [dbo].[Wishlist] WHERE UserId = '" + Session["userId"] + "' AND ApparelID ='" + Request.QueryString["Id"] + "'";
                     using (SqlCommand cmdUser = new SqlCommand(query, con))
                     {
                         wishlistID = ((Int32?)cmdUser.ExecuteScalar()) ?? 0;
@@ -101,13 +86,13 @@ namespace CC_Assignment.ArtWorks
                     con.Close();
 
                     //Check stock
-                    if (dArtStock.Text.Equals("-"))
+                    if (dApparelStock.Text.Equals("-"))
                     {
                         //disable button
                         addToCartBtn.Enabled = false;
                         addToCartBtn.Text = "Not Available";
                         addToCartBtn.BackColor = Color.DarkGray;
-                    }else if (dArtStock.Text.Equals("0"))
+                    }else if (dApparelStock.Text.Equals("0"))
                     {
                         addToCartBtn.Enabled = false;
                         addToCartBtn.Text = "SOLD OUT";
@@ -142,8 +127,8 @@ namespace CC_Assignment.ArtWorks
                         SqlConnection con = new SqlConnection(constr);
                         con.Open();
 
-                        //check existing art in wishlist
-                        string query = "SELECT WishlistId FROM [dbo].[Wishlist] WHERE UserId = '" + Session["userId"] + "' AND ApparelID ='" + Request.QueryString["ArtId"] + "'";
+                        //check existing apparel in wishlist
+                        string query = "SELECT WishlistId FROM [dbo].[Wishlist] WHERE UserId = '" + Session["userId"] + "' AND ApparelID ='" + Request.QueryString["Id"] + "'";
                         using (SqlCommand cmdUser = new SqlCommand(query, con))
                         {
                             wishlistID = ((Int32?)cmdUser.ExecuteScalar()) ?? 0;
@@ -151,8 +136,8 @@ namespace CC_Assignment.ArtWorks
 
                         if (wishlistID == 0)
                         {
-                            //Insert Art into Wishlist
-                            string sql = "INSERT into Wishlist (ApparelID, UserId, DateAdded) values('" + Request.QueryString["ArtId"] + "', '" + Session["userId"] + "', '" + DateTime.Now.ToString("MM/dd/yyyy") + "')";
+                            //Insert Apparel into Wishlist
+                            string sql = "INSERT into Wishlist (ApparelID, UserId, DateAdded) values('" + Request.QueryString["Id"] + "', '" + Session["userId"] + "', '" + DateTime.Now.ToString("MM/dd/yyyy") + "')";
 
                             SqlCommand cmd = new SqlCommand();
 
@@ -167,7 +152,7 @@ namespace CC_Assignment.ArtWorks
                             imgButton.ImageUrl = "/img/wishlist/heart-icon-active.png";
 
                             //Response.Write("<script>alert('Congratulation, Art Added into Wishlist Successfully')</script>");
-                            System.Diagnostics.Debug.WriteLine("[MSG][WISHLIST] --> Congratulation, Art Added into Wishlist Successfully");
+                            System.Diagnostics.Debug.WriteLine("[MSG][WISHLIST] --> Congratulation, Apparel Added into Wishlist Successfully");
                         }
                         else
                         {
@@ -183,7 +168,7 @@ namespace CC_Assignment.ArtWorks
                             //unactive the icon
                             imgButton.ImageUrl = "/img/wishlist/heart-icon-inactive.png";
 
-                            System.Diagnostics.Debug.WriteLine("[MSG][WISHLIST] --> Congratulation, Art in Wishlist Deleted Successfully");
+                            System.Diagnostics.Debug.WriteLine("[MSG][WISHLIST] --> Congratulation, Apparel in Wishlist Deleted Successfully");
 
                         }
 
@@ -220,7 +205,7 @@ namespace CC_Assignment.ArtWorks
             try
             {
                 qtySelected = Convert.ToInt32(detailsQtyControl.Text);
-                subtotal = qtySelected * Convert.ToDecimal(dArtPrice.Text.Substring(3));
+                subtotal = qtySelected * Convert.ToDecimal(dApparelPrice.Text.Substring(3));
 
                 try
                 {
@@ -238,7 +223,7 @@ namespace CC_Assignment.ArtWorks
                                 {
                                     Response.Write("<script>alert('The quantity cannot be 0, please enter your quantity.')</script>");
                                 }
-                                else if (qtySelected > Convert.ToInt32(dArtStock.Text))
+                                else if (qtySelected > Convert.ToInt32(dApparelStock.Text))
                                 {
                                     Response.Write("<script>alert('Sorry, not enough stock, please enter your quantity.')</script>");
                                 }
@@ -289,7 +274,7 @@ namespace CC_Assignment.ArtWorks
 
                                     SqlCommand cmdOrderDetailID = new SqlCommand("SELECT OrderDetailId, qtySelected, Subtotal from [OrderDetails] Where CartId = @CartId AND ApparelId = @ApparelId", con);
                                     cmdOrderDetailID.Parameters.AddWithValue("@CartId", cartID);
-                                    cmdOrderDetailID.Parameters.AddWithValue("@ApparelId", Request.QueryString["ArtId"]);
+                                    cmdOrderDetailID.Parameters.AddWithValue("@ApparelId", Request.QueryString["Id"]);
 
                                     SqlDataReader dtrOrderDetail = cmdOrderDetailID.ExecuteReader();
                                     if (dtrOrderDetail.HasRows)
@@ -306,7 +291,7 @@ namespace CC_Assignment.ArtWorks
 
                                     con.Open();
 
-                                    //check whether exist same art (order detail)
+                                    //check whether exist same apparel (order detail)
                                     if (orderDetailID != 0)
                                     {
                                         //update order details
@@ -344,7 +329,7 @@ namespace CC_Assignment.ArtWorks
                                     con.Close();
 
 
-                                    Response.Write("<script>alert('Congratulation, Art Added into Cart Successfully')</script>");
+                                    Response.Write("<script>alert('Congratulation, Apparel Added into Cart Successfully')</script>");
                                 }
 
                             }
@@ -375,7 +360,7 @@ namespace CC_Assignment.ArtWorks
 
         protected void detailsCancelBtn_Click(object sender, ImageClickEventArgs e)
         {
-            Response.Redirect("/ArtWorks.aspx");
+            Response.Redirect("/CustApparel.aspx");
         }
 
         protected void dPlusControl_Click(object sender, ImageClickEventArgs e)

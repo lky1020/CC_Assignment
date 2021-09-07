@@ -6,9 +6,9 @@ using System.Data.SqlClient;
 using System.Configuration;
 using System.Drawing;
 
-namespace CC_Assignment.ArtWorks
+namespace CC_Assignment.CustApparel
 {
-    public partial class ArtWorks : System.Web.UI.Page
+    public partial class CustApparel : System.Web.UI.Page
     {
         int CurrentPage;
         SqlConnection conn;
@@ -38,18 +38,18 @@ namespace CC_Assignment.ArtWorks
 
         private void checkAvailability()
         {
-            foreach (DataListItem item in ArtWorkDataList.Items)
+            foreach (DataListItem item in ApparelDataList.Items)
             {
-                var currentKey = ArtWorkDataList.DataKeys[item.ItemIndex];
+                var currentKey = ApparelDataList.DataKeys[item.ItemIndex];
 
-                Int32 artId = Convert.ToInt32(currentKey);
+                Int32 apparelID = Convert.ToInt32(currentKey);
                 int stock = 0;
 
                 connection();
                 conn.Open();
 
                 //Check stock
-                string query = "SELECT Quantity FROM [dbo].[Artist] WHERE ArtId =" + artId;
+                string query = "SELECT Quantity FROM [dbo].[Seller] WHERE Id =" + apparelID;
 
                 using (SqlCommand cmdUser = new SqlCommand(query, conn))
                 {
@@ -74,9 +74,9 @@ namespace CC_Assignment.ArtWorks
         {
             Int32 wishlistID;
 
-            foreach (DataListItem item in ArtWorkDataList.Items)
+            foreach (DataListItem item in ApparelDataList.Items)
             {
-                var currentKey = ArtWorkDataList.DataKeys[item.ItemIndex];
+                var currentKey = ApparelDataList.DataKeys[item.ItemIndex];
 
                 Int32 apparelID = Convert.ToInt32(currentKey);
 
@@ -85,7 +85,6 @@ namespace CC_Assignment.ArtWorks
 
                 //Check wishlist
                 string query = "SELECT WishlistId FROM [dbo].[Wishlist] WHERE UserId = '" + Session["userId"] + "' AND ApparelID ='" + apparelID + "'";
-                // System.Diagnostics.Debug.WriteLine("[DEBUG][ArtName] --> " + artId);
                 using (SqlCommand cmdUser = new SqlCommand(query, conn))
                 {
                     wishlistID = ((Int32?)cmdUser.ExecuteScalar()) ?? 0;
@@ -120,42 +119,42 @@ namespace CC_Assignment.ArtWorks
             connection();
 
             //sorting feature
-            dataAdapter = new SqlDataAdapter("Select * from Artist WHERE Availability = '1' ORDER BY ArtId DESC", conn);
+            dataAdapter = new SqlDataAdapter("Select * from Seller WHERE Availability = '1' ORDER BY Id DESC", conn);
             if (rblCategory.SelectedIndex != -1)
             {
-                switch (ddlArtSort.SelectedIndex)
+                switch (ddlApparelSort.SelectedIndex)
                 {
                     //Display all
                     case 0:
-                        command = new SqlCommand("Select * from Artist " + "WHERE Category = @Category AND Availability = '1' ORDER BY ArtId DESC", conn);
+                        command = new SqlCommand("Select * from Seller " + "WHERE Category = @Category AND Availability = '1' ORDER BY Id DESC", conn);
                         command.Parameters.AddWithValue("@Category", rblCategory.SelectedIndex + 1);
                         dataAdapter.SelectCommand = command;
                         break;
 
                     //Sort by name asscending
                     case 1:
-                        command = new SqlCommand("Select * from Artist " + "WHERE Category = @Category AND Availability = '1' ORDER BY ArtName ASC", conn);
+                        command = new SqlCommand("Select * from Seller " + "WHERE Category = @Category AND Availability = '1' ORDER BY Name ASC", conn);
                         command.Parameters.AddWithValue("@Category", rblCategory.SelectedIndex + 1);
                         dataAdapter.SelectCommand = command;
                         break;
 
                     //Sort by name descending
                     case 2:
-                        command = new SqlCommand("Select * from Artist " + "WHERE Category = @Category AND Availability = '1' ORDER BY ArtName DESC", conn);
+                        command = new SqlCommand("Select * from Seller " + "WHERE Category = @Category AND Availability = '1' ORDER BY Name DESC", conn);
                         command.Parameters.AddWithValue("@Category", rblCategory.SelectedIndex + 1);
                         dataAdapter.SelectCommand = command;
                         break;
 
                     //Sort by price asscending
                     case 3:
-                        command = new SqlCommand("Select * from Artist " + "WHERE Category = @Category AND Availability = '1' ORDER BY Price ASC", conn);
+                        command = new SqlCommand("Select * from Seller " + "WHERE Category = @Category AND Availability = '1' ORDER BY Price ASC", conn);
                         command.Parameters.AddWithValue("@Category", rblCategory.SelectedIndex + 1);
                         dataAdapter.SelectCommand = command;
                         break;
 
                     //Sort by price descending
                     case 4:
-                        command = new SqlCommand("Select * from Artist " + "WHERE Category = @Category AND Availability = '1' ORDER BY Price DESC", conn);
+                        command = new SqlCommand("Select * from Seller " + "WHERE Category = @Category AND Availability = '1' ORDER BY Price DESC", conn);
                         command.Parameters.AddWithValue("@Category", rblCategory.SelectedIndex + 1);
                         dataAdapter.SelectCommand = command;
                         break;
@@ -166,31 +165,31 @@ namespace CC_Assignment.ArtWorks
             }
             else
             {
-                switch (ddlArtSort.SelectedIndex)
+                switch (ddlApparelSort.SelectedIndex)
                 {
                     //Display all
                     case 0:
-                        dataAdapter = new SqlDataAdapter("Select * from Artist where Availability = '1' ORDER BY ArtId DESC", conn);
+                        dataAdapter = new SqlDataAdapter("Select * from Seller where Availability = '1' ORDER BY Id DESC", conn);
                         break;
 
                     //Sort by name asscending
                     case 1:
-                        dataAdapter = new SqlDataAdapter("Select * from Artist where Availability = '1' ORDER BY ArtName ASC", conn);
+                        dataAdapter = new SqlDataAdapter("Select * from Seller where Availability = '1' ORDER BY Name ASC", conn);
                         break;
 
                     //Sort by name descending
                     case 2:
-                        dataAdapter = new SqlDataAdapter("Select * from Artist where Availability = '1' ORDER BY ArtName DESC", conn);
+                        dataAdapter = new SqlDataAdapter("Select * from Seller where Availability = '1' ORDER BY Name DESC", conn);
                         break;
 
                     //Sort by price asscending
                     case 3:
-                        dataAdapter = new SqlDataAdapter("Select * from Artist where Availability = '1' ORDER BY Price ASC", conn);
+                        dataAdapter = new SqlDataAdapter("Select * from Seller where Availability = '1' ORDER BY Price ASC", conn);
                         break;
 
                     //Sort by price descending
                     case 4:
-                        dataAdapter = new SqlDataAdapter("Select * from Artist where Availability = '1' ORDER BY Price DESC", conn);
+                        dataAdapter = new SqlDataAdapter("Select * from Seller where Availability = '1' ORDER BY Price DESC", conn);
                         break;
                 }
             }
@@ -221,8 +220,8 @@ namespace CC_Assignment.ArtWorks
             btnLast.Enabled = !PD.IsLastPage;
             ViewState["TotalCount"] = PD.PageCount;
 
-            ArtWorkDataList.DataSource = PD;
-            ArtWorkDataList.DataBind();
+            ApparelDataList.DataSource = PD;
+            ApparelDataList.DataBind();
             ViewState["PagedDataSurce"] = dt;
         }
 
@@ -272,7 +271,7 @@ namespace CC_Assignment.ArtWorks
             setLoveIcon();
         }
 
-        protected void ddlArtSort_SelectedIndexChanged(object sender, EventArgs e)
+        protected void ddlApparelSort_SelectedIndexChanged(object sender, EventArgs e)
         {
             bindList();
             checkAvailability();
@@ -318,7 +317,7 @@ namespace CC_Assignment.ArtWorks
                         {
                             con.Open();
 
-                            //check existing art in wishlist
+                            //check existing product in wishlist
                             string query = "SELECT WishlistId FROM [dbo].[Wishlist] WHERE UserId = '" + Session["userId"] + "' AND ApparelID ='" + apparelID + "'";
                             using (SqlCommand cmdUser = new SqlCommand(query, con))
                             {
@@ -343,7 +342,7 @@ namespace CC_Assignment.ArtWorks
                             }
                             else
                             {
-                                //Delete the art in wishlist
+                                //Delete the product in wishlist
 
                                 query = "DELETE FROM [dbo].[Wishlist] WHERE WishlistId = @wishlistID";
 
@@ -470,7 +469,7 @@ namespace CC_Assignment.ArtWorks
 
                     conn.Open();
 
-                    //check whether exist same art (order detail)
+                    //check whether exist same product (order detail)
                     if (orderDetailID != 0)
                     {
                         //update order details
@@ -508,7 +507,7 @@ namespace CC_Assignment.ArtWorks
                     conn.Close();
 
 
-                    Response.Write("<script>alert('Congratulation, Art Added into Cart Successfully')</script>");
+                    Response.Write("<script>alert('Congratulation, Product Added into Cart Successfully')</script>");
                 }
 
             }
@@ -521,7 +520,7 @@ namespace CC_Assignment.ArtWorks
             }
         }
 
-        protected void ArtWorkDataList_ItemCommand(object source, DataListCommandEventArgs e)
+        protected void ApparelDataList_ItemCommand(object source, DataListCommandEventArgs e)
         {
 
             if (e.CommandName == "addtocart")
@@ -530,5 +529,7 @@ namespace CC_Assignment.ArtWorks
             }
 
         }
+
+
     }
 }
