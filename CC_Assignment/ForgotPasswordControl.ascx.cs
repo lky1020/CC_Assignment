@@ -71,10 +71,10 @@ namespace CC_Assignment
                             mail.IsBodyHtml = true;
                             mail.BodyEncoding = Encoding.UTF8;
 
-                            using (SmtpClient smtp = new SmtpClient("smtp.gmail.com", 587))
+                            using (SmtpClient smtp = new SmtpClient("smtp.sendgrid.net", Convert.ToInt32(587)))
                             {
                                 smtp.UseDefaultCredentials = false;
-                                smtp.Credentials = new System.Net.NetworkCredential("quadCoreTest@gmail.com", "REMOVED_PASSWORD");
+                                smtp.Credentials = new System.Net.NetworkCredential("apikey", "REMOVED_PASSWORD");
                                 smtp.EnableSsl = true;
 
                                 try
